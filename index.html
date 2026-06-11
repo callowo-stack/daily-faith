@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1e2952">
+  <title>Daily Faith — Strength &amp; Confidence in Christ</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <style>
+    :root {
+      --bg: #141c3a;
+      --card: #1e2952;
+      --card-2: #25315f;
+      --gold: #f0c350;
+      --text: #eef1fa;
+      --muted: #9aa5c9;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, 'Times New Roman', serif;
+      background: linear-gradient(170deg, #0e142c 0%, var(--bg) 40%, #1a2348 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 1.25rem 1rem 4rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 480px; margin: 0 auto; }
+    header { text-align: center; padding: 1.5rem 0 1.25rem; }
+    header .cross { font-size: 2rem; color: var(--gold); }
+    h1 { font-size: 1.5rem; letter-spacing: 0.04em; margin-top: 0.35rem; }
+    .date { color: var(--muted); font-size: 0.9rem; margin-top: 0.3rem; font-family: system-ui, sans-serif; }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(240, 195, 80, 0.18);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.3rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    .label {
+      font-family: system-ui, sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+    .verse { font-size: 1.25rem; line-height: 1.55; font-style: italic; }
+    .ref { margin-top: 0.7rem; color: var(--muted); font-size: 0.95rem; text-align: right; }
+    .affirmation { font-size: 1.08rem; line-height: 1.5; }
+    .prayer { font-size: 1.02rem; line-height: 1.55; color: #d8defb; }
+    .streak-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--card-2); border-radius: var(--radius);
+      padding: 0.9rem 1.2rem; margin-bottom: 1rem;
+      font-family: system-ui, sans-serif;
+    }
+    .streak-num { font-size: 1.5rem; font-weight: 700; color: var(--gold); }
+    .streak-label { color: var(--muted); font-size: 0.85rem; }
+    button {
+      font-family: system-ui, sans-serif;
+      width: 100%; border: 0; border-radius: 14px;
+      padding: 0.95rem 1rem; font-size: 1rem; font-weight: 600;
+      cursor: pointer; margin-top: 0.4rem;
+    }
+    .btn-gold { background: var(--gold); color: #20283f; }
+    .btn-ghost { background: transparent; color: var(--muted); border: 1px solid rgba(154,165,201,0.4); }
+    .settings { font-family: system-ui, sans-serif; }
+    .settings label { display: block; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.4rem; }
+    .settings input[type="time"] {
+      width: 100%; padding: 0.7rem; border-radius: 12px; border: 1px solid rgba(154,165,201,0.4);
+      background: var(--bg); color: var(--text); font-size: 1.05rem;
+    }
+    .status { margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted); line-height: 1.45; }
+    .status.ok { color: #8fe3a1; }
+    footer { text-align: center; color: var(--muted); font-size: 0.8rem; margin-top: 2rem; font-family: system-ui, sans-serif; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="cross">&#10013;</div>
+      <h1>Daily Faith</h1>
+      <div class="date" id="date"></div>
+    </header>
+
+    <div class="streak-row">
+      <div>
+        <div class="streak-num" id="streak">0</div>
+        <div class="streak-label">day streak</div>
+      </div>
+      <button class="btn-gold" style="width:auto; margin:0; padding:0.7rem 1.2rem;" id="amen">Amen &#128591;</button>
+    </div>
+
+    <div class="card">
+      <div class="label">Today's Word</div>
+      <div class="verse" id="verse"></div>
+      <div class="ref" id="ref"></div>
+    </div>
+
+    <div class="card">
+      <div class="label">Speak This Over Yourself</div>
+      <div class="affirmation" id="affirmation"></div>
+    </div>
+
+    <div class="card">
+      <div class="label">Prayer Focus</div>
+      <div class="prayer" id="prayer"></div>
+    </div>
+
+    <div class="card settings">
+      <div class="label">Daily Reminder</div>
+      <label for="time">Notification time</label>
+      <input type="time" id="time" value="08:00">
+      <button class="btn-gold" id="enable">Enable Daily Notifications</button>
+      <button class="btn-ghost" id="test">Send Test Notification</button>
+      <div class="status" id="status"></div>
+    </div>
+
+    <footer>
+      "Thy word is a lamp unto my feet" — Psalm 119:105<br>
+      Install this app: open your browser menu &rarr; <strong>Add to Home Screen</strong>.
+    </footer>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
